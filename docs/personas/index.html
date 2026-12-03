@@ -87,7 +87,7 @@ h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.01em;margin-b
 .fact{background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
 .fact span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut2);font-weight:700}
 .fact b{font-size:14px;font-weight:600}
-.tabs{display:flex;gap:4px;overflow-x:auto;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);background:var(--card2);padding:0 12px 2px;scrollbar-width:thin;scrollbar-color:var(--g1) transparent;scroll-behavior:smooth}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);background:var(--card2);padding:0 12px 2px;scrollbar-width:thin;scrollbar-color:var(--g1) transparent;}
 .tabs::-webkit-scrollbar{height:6px}.tabs::-webkit-scrollbar-track{background:transparent}.tabs::-webkit-scrollbar-thumb{background:var(--g1);border-radius:6px}
 .tabs button{all:unset;cursor:pointer;white-space:nowrap;padding:14px 14px;font-weight:600;font-size:14px;color:var(--mut);border-bottom:2px solid transparent}
 .tabs button[aria-selected="true"]{color:var(--tx);border-color:var(--g1)}
@@ -627,6 +627,7 @@ function body(p,tab,ri){
 
 function renderPanel(){
   const p=cur;
+  const prevT=document.querySelector('#panel .tabs'), prevX=prevT?prevT.scrollLeft:0;
   document.getElementById('panel').innerHTML =
     '<div class="phead"><div class="figure">'+figure(p.fig)+'</div><div class="pinfo">'
     + '<h3>'+esc(p.nombre)+'</h3><div class="role">'+esc(p.role)+'</div>'
@@ -637,7 +638,12 @@ function renderPanel(){
     + '<div class="tabs" role="tablist">'+tabs.map(t=>'<button role="tab" aria-selected="'+(t[0]===curTab)+'" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>'
     + '<div class="tabbody">'+body(p,curTab,curR)+'</div>';
   document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{curTab=b.dataset.t; renderPanel();});
-  {const sel=document.querySelector('.tabs button[aria-selected="true"]'); if(sel){const t=sel.parentNode; t.scrollLeft=sel.offsetLeft-(t.clientWidth-sel.offsetWidth)/2;}}
+  {const t=document.querySelector('#panel .tabs'), sel=t&&t.querySelector('button[aria-selected="true"]');
+   if(t&&sel){t.scrollLeft=prevX;
+     const l=sel.offsetLeft-t.offsetLeft, r=l+sel.offsetWidth;
+     if(l<t.scrollLeft+16||r>t.scrollLeft+t.clientWidth-16){
+       const x=Math.max(0,Math.min(t.scrollWidth-t.clientWidth,l-(t.clientWidth-sel.offsetWidth)/2));
+       try{t.scrollTo({left:x,behavior:'smooth'});}catch(e){t.scrollLeft=x;}}}}
   document.querySelectorAll('.rtabs button').forEach(b=>b.onclick=()=>{curR=+b.dataset.r; renderPanel();});
 }
 
