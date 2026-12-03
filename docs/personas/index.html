@@ -131,6 +131,35 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut2
 .stbl i{color:var(--tx)}
 .prodn{padding:14px 16px;border-top:1px solid var(--bd);font-size:13.5px;color:var(--mut)}
 @media (max-width:720px){.stbl,.stbl tbody,.stbl tr,.stbl td{display:block;width:100%}.stbl tr:first-child{display:none}.stbl td{border:0;padding:4px 16px}.stbl tr{border-bottom:1px solid var(--bd);padding:8px 0}}
+.emp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:820px){.emp{grid-template-columns:1fr}}
+.box.dolor{border-color:rgba(224,90,138,.4)}.box.gana{border-color:rgba(0,201,138,.45)}
+.foot{color:var(--mut2);font-size:12.5px;margin-top:12px}
+.mural{columns:3 260px;column-gap:14px}
+.q{break-inside:avoid;margin:0 0 14px;background:var(--card2);border:1px solid var(--bd);border-left:3px solid var(--g1);border-radius:12px;padding:16px}
+.q blockquote{font-size:16px;font-style:italic;line-height:1.45}
+.jor{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.st{background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:14px;position:relative}
+.st .n{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));color:#07211a;font-weight:900;display:grid;place-items:center;margin-bottom:8px}
+.st h4{font-size:15px;margin-bottom:6px}.st p{font-size:13.5px;color:var(--mut);margin:6px 0}
+.st .bar-r{border-left:2px solid var(--hot);padding-left:8px}.st .bar-g{border-left:2px solid var(--g1);padding-left:8px}
+#printall{display:none}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#f8f9fb;--bd:#dfe3ea;--tx:#14151e;--mut:#4a5063;--mut2:#7a8094}
+  body{background:#fff;color:#14151e;font-size:12px}
+  .top,#picker,#panel,#theme,#pdf,.tabs,.rtabs{display:none!important}
+  .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printall{display:block}
+  .pp{break-before:page;padding:0 16px}
+  .pp .figure{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:0;padding-top:10px}
+  .pp .figure svg{width:120px}
+  .ptab{break-inside:auto;margin:18px 0}.ptab h2{font-size:18px;border-bottom:2px solid #00c98a;padding-bottom:4px;margin-bottom:10px}
+  .script,.box,.ad,.st,.q,.step{break-inside:avoid}
+  .note-ej{display:none}
+  .ptab .script{margin-bottom:10px}
+  section{padding:20px 0}
+  footer{background:#fff;color:#555}
+}
 footer{background:var(--sb);color:#9aa4b8;padding:28px 0;font-size:13px;margin-top:24px}
 @media (max-width:720px){
   .top .cli{display:none}
@@ -148,7 +177,7 @@ footer{background:var(--sb);color:#9aa4b8;padding:28px 0;font-size:13px;margin-t
   <div class="wrap">
     <svg viewBox="0 0 220 36" role="img" aria-label="Fortraffic"><text y="28" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="30" letter-spacing="-1"><tspan fill="#ffffff">FOR</tspan><tspan fill="#00c98a">TR</tspan><tspan fill="#00d494">A</tspan><tspan fill="#00de9d">F</tspan><tspan fill="#00e5a0">FIC</tspan></text></svg>
     <span class="cli">Familias Estelares · Estudio de personas</span>
-    <button id="theme" type="button">Tema</button>
+    <span style="display:flex;gap:8px"><button id="pdf" type="button">Descargar PDF</button><button id="theme" type="button">Tema</button></span>
   </div>
 </header>
 
@@ -234,6 +263,7 @@ footer{background:var(--sb);color:#9aa4b8;padding:28px 0;font-size:13px;margin-t
   </div>
 </section>
 </main>
+<div id="printall"></div>
 
 <footer><div class="wrap">Estudio preparado por Fortraffic para Familias Estelares · 03/12/2026 · Solo datos agregados: ningún dato personal de leads ni de alumnos aparece en esta página.</div></footer>
 
@@ -441,7 +471,75 @@ elena:[
   prod:'Avisar con 3 Stories el día antes. Cortar 3 Reels del directo para la semana siguiente.'}]
 };
 
-P.forEach(p=>p.retina=R[p.id]);
+const X = {
+carmen:{
+ emp:{piensa:['"¿Lo estaré haciendo bien?"','"Si pongo un límite, acabamos discutiendo."','"Esto debería pasarse solo, pero no se pasa."'],
+      siente:['Cansancio y enfado constante que no reconoce como suyo','Miedo a que su hijo se aísle y no se lo cuente','Frustración cuando su pareja no la apoya en las normas'],
+      dice:['"Me siento todo el día enfadada y no soy así."','"No sé cómo decir las cosas sin enfadarlo."','"El móvil nos está quitando la vida familiar."'],
+      hace:['Quita el móvil, negocia, cede y vuelve a empezar','Busca consejos en Instagram y vídeos en YouTube','Habla del tema con su pareja, muchas veces discutiendo'],
+      oye:['A otras madres del instituto con el mismo problema','Noticias sobre pantallas, redes y salud mental adolescente','A su pareja: "eres demasiado blanda" o "demasiado dura"'],
+      ve:['A su hijo encerrado en su cuarto con el móvil','Una casa con mal ambiente y cenas en silencio','Anuncios de soluciones rápidas que no le resuenan'],
+      dolor:'Discutir cada día por los mismos límites y sentir que pierde a su hijo.',gana:'Un método claro, compartido con su pareja, que devuelva la calma a casa.'},
+ voz:['No sé cómo decir las cosas sin enfadarlo o enfadarme yo.','Me siento todo el día enfadada y no soy así.','Cada vez se está aislando más mi hija de la familia… miedo a que lo esté pasando mal y no sepa cómo comunicarse.','Las discusiones continuas por ponerle límites.','Que me mienta porque no confíe en contarme cosas importantes.','Que se rompa la relación de pareja porque no hay entendimiento a la hora de educar.','Saber si realmente lo estoy haciendo bien.','No saber hacer cosas juntos sin discutir.'],
+ jor:[
+  ['Descubre','Ve un Reel o un anuncio sobre pantallas o límites (77 % llega por anuncio).','"Otro consejo más." Ya ha probado cosas sueltas.','Gancho con una escena de su casa: la discusión por el móvil.'],
+  ['Se registra','Se apunta a la masterclass y responde la encuesta.','Duda si tendrá tiempo (solo 49 % se dice "totalmente comprometida").','Página corta, fecha clara y recordatorios por WhatsApp.'],
+  ['Masterclass','Ve la clase, a veces sola y sin su pareja.','Su pareja no está: el 22 % dice que no hay consenso en casa.','Mensaje para reenviar a la pareja y clase pensada para verla juntos.'],
+  ['Carrito','Compara el precio con lo que ya ha gastado en libros y charlas.','2.597 € es una decisión de pareja, no solo suya.','Pago fraccionado, acceso para la pareja y testimonios de familias parecidas.'],
+  ['Después','Aplica las herramientas y empieza a ver cambios.','Recaídas en las primeras semanas.','Comunidad y seguimiento; el Club YOCONATI como continuidad.']],
+ refs:[
+  ['Amamás','"El día que tu hijo te pregunta si sigues enfadada."','Microhistoria emocional en primera persona: el mismo terreno que el enfado de Carmen.','https://www.facebook.com/ads/library/?id=4862912660620300'],
+  ['Laura Educa','"Menos consejos, más herramientas emocionales."','Promesa de herramientas frente a consejos: responde a "no encontraba algo que me resonara".','https://www.facebook.com/ads/library/?id=29205848089109492'],
+  ['Conecta-Teen','"Aprende qué decirle a tu adolescente."','Promesa concreta de guion de conversación: el deseo nº 1 de Carmen.','https://www.facebook.com/ads/library/?id=29242807395386647'],
+  ['Xoul','"Entender a tu hijo sin invadir su privacidad."','Ángulo de pantallas sin control invasivo: útil para el debate móvil-confianza.','https://www.facebook.com/ads/library/?id=1028470496241837']],
+ len:{usar:['móvil, pantallas, instituto, deberes','"límites sin guerra", "en casa", "tu pareja y tú"','tú (tuteo), frases cortas, escenas cotidianas','"herramientas", "paso a paso", "esta semana"'],
+      evitar:['celular, colegio secundario, computadora (vocabulario latinoamericano)','"malas madres", "es culpa tuya"','promesas rápidas: "en 7 días", "garantizado"','diagnósticos clínicos (ansiedad, TDAH) como gancho']}},
+pilar:{
+ emp:{piensa:['"¿Será ya tarde para arreglarlo?"','"Hice lo que pude y aun así se me fue."','"Necesito que alguien me diga por dónde empezar."'],
+      siente:['Soledad (47 % se siente bastante sola)','Agotamiento después de años intentándolo','Tristeza por un vínculo que se enfría'],
+      dice:['"Que no nos entendamos y nos distanciemos."','"No encuentro la forma de llegar a él sin que se sienta atacado."','"Sentirme agotada y sin fuerzas de poner límites."'],
+      hace:['Busca contenido largo en YouTube, lee libros y abre los emails','Sigue a Vicent desde hace tiempo (20 % ya lo seguía)','Pide hablar de su caso de forma personal'],
+      oye:['A amigas de su edad con hijos mayores que "ya no llaman"','Mensajes de que los jóvenes de hoy son difíciles','A profesionales: psicólogos, docentes, orientadores'],
+      ve:['Un hijo de 16 a 20 años que hace su vida','Una casa con poca conversación y poco cariño visible','Marketing con prisa que le genera desconfianza'],
+      dolor:'Sentir que lleva años intentándolo y que el vínculo se rompe.',gana:'Reparar la relación y volver a ser alguien con quien su hijo quiere hablar.'},
+ voz:['Que no nos entendamos y nos distanciemos.','La distancia con mis hijos y la ruptura del vínculo.','No encuentro la forma de llegar a él sin que se sienta atacado.','Sentirme agotada y sin fuerzas de poner límites.','Hablamos poco, y lo poco que digo dice que invento.','No demostramos cariño en nuestro día a día.','Que no pueda obtener ningún cambio de parte de mi hija.','Que sea un ser de bien y salga adelante.'],
+ jor:[
+  ['Descubre','Ya sigue a Vicent o lo encuentra por un vídeo largo, un podcast o una recomendación.','Desconfía de los anuncios con urgencia.','Contenido largo y sereno; podcast y entrevistas (14 % de conversión por esa vía).'],
+  ['Se registra','Se apunta y responde la encuesta con detalle.','Teme que la masterclass sea para hijos pequeños.','Decir claramente que vale para hijos de 16, 18 y más.'],
+  ['Masterclass','Ve la clase completa y toma notas.','"¿Sirve para mi caso?" Hijo mayor de edad o relación muy deteriorada.','Ejemplos de madres de su edad y de hijos mayores.'],
+  ['Carrito','Es la que más compra (12,9 %) si ve que no es tarde.','Quiere hablar con alguien antes de pagar.','Llamada de 20 minutos para analizar su caso; email con testimonio.'],
+  ['Después','Aplica con constancia y recomienda a amigas.','Sus avances son más lentos: hay años de distancia.','Seguimiento individual: es la candidata natural a la mentoría.']],
+ refs:[
+  ['My family lab - Helena Ruiz','Varios anuncios activos en España (abrir para ver).','Competidora española en crianza: revisar tono, formato y oferta.','https://www.facebook.com/ads/library/?id=1655955622844972'],
+  ['Orly Psicología','"Psicóloga en Pozuelo de Alarcón."','La alternativa que Pilar también considera: terapia presencial. El programa debe mostrarse como más completo y acompañado.','https://www.facebook.com/ads/library/?id=2944740665893003'],
+  ['Fad Juventud','Campaña institucional sobre juventud (abrir para ver).','Tono serio y con respaldo: la referencia de credibilidad que Pilar valora.','https://www.facebook.com/ads/library/?id=1834372911217319'],
+  ['La mejor versión de tu hijo','Anuncios activos en España con límites y adolescencia (abrir para ver).','Competidor directo en el tema "poner límites": comparar promesa y precio.','https://www.facebook.com/ads/library/?id=1162327850020673']],
+ len:{usar:['"vínculo", "reparar", "nunca es tarde"','"hijo mayor", "joven", "cuando ya tiene 18"','tú con respeto; ritmo calmado; frases completas','historias reales de madres de 55 años o más'],
+      evitar:['"abuela", "boomer", "a tu edad"','"ya es tarde", "última oportunidad", cuentas atrás agresivas','muchos emojis, jerga de redes, vídeos muy acelerados','culpar a su generación: "antes se educaba mal"']}},
+elena:{
+ emp:{piensa:['"Le fallé con la separación."','"Si no lo hago yo, no lo hace nadie."','"En la otra casa le dejan todo."'],
+      siente:['Soledad (72 % se siente bastante sola)','Culpa por el divorcio','Inseguridad: es la que más quiere "sentirse segura" (60 %)'],
+      dice:['"Faltas de respeto y falta de autoridad, me anula."','"La falta de conexión que teníamos antes."','"El sufrimiento que estamos experimentando las dos."'],
+      hace:['Decide sola (67 %) y sostiene las normas sin apoyo','Busca contenido en Instagram y YouTube por la noche','Escucha podcasts y reflexiones largas (32 %)'],
+      oye:['Al otro progenitor, con normas distintas','A su familia opinando sobre cómo educa','A su hijo: "en casa de papá puedo"'],
+      ve:['Dos casas con reglas distintas','Un presupuesto ajustado (73 % gana menos de 2.000 €)','Pocos mensajes dirigidos a madres separadas'],
+      dolor:'Educar sola, sin autoridad reconocida y con culpa.',gana:'Recuperar su lugar y la conexión con su hijo sin pelear con nadie.'},
+ voz:['Haberle fallado divorciándome cuando él tenía 10 años y yo era su referente.','Faltas de respeto y falta de autoridad, me anula.','La falta de conexión que teníamos antes.','El sufrimiento que estamos experimentando las dos.','Que se pierda la estructura familiar y el respeto.','No tenemos rutinas, vamos un poco por libre cada uno.','Poder llegar a él sin discutir y que acepte los límites sin montar un drama.','Que ya va a entrar al instituto y no sé cómo manejar las situaciones: me pongo nerviosa, empiezo a gritar.'],
+ jor:[
+  ['Descubre','Un anuncio la nombra: "educar sola" (79 % llega por anuncio).','Los anuncios hablan de "padre y madre" y no se ve reflejada.','Ganchos que nombran su situación: dos casas, educar sola.'],
+  ['Se registra','Se apunta buscando compañía además de información.','Poco tiempo y cansancio al final del día.','Grupo de WhatsApp del lanzamiento y directos a última hora.'],
+  ['Masterclass','Se siente comprendida si la clase la incluye.','"Esto es para familias con pareja."','Un bloque o caso específico de madre separada.'],
+  ['Carrito','Quiere comprar, pero el precio pesa.','Renta: 73 % gana menos de 2.000 € al mes.','Pago fraccionado; si no puede, el Club YOCONATI (67 €/mes) como entrada.'],
+  ['Después','La comunidad le da lo que le falta: compañía.','Abandonar por soledad o falta de tiempo.','Círculo de madres separadas dentro del Club.']],
+ refs:[
+  ['Laura Educa','"¿Por qué vuelve con amigos que lo excluyen?"','Gancho de pregunta sobre una escena concreta del hijo: replicable con "¿por qué en casa de su padre sí obedece?".','https://www.facebook.com/ads/library/?id=1463810331920229'],
+  ['Laura Educa','"Herramientas para autoestima y relaciones."','Oferta de herramientas prácticas, lo que Elena pide (80 %).','https://www.facebook.com/ads/library/?id=1468899701289531'],
+  ['Hueco en el mercado','Buscamos "madre separada hijos" en anuncios activos de España: 4 resultados y ninguno de crianza.','Nadie habla hoy a la madre separada de un adolescente. Es un territorio libre para Familias Estelares.','https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ES&q=madre%20separada%20hijos']],
+ len:{usar:['"educar sola", "dos casas", "tu lugar", "tu autoridad"','"no estás sola", "comunidad", "acompañamiento"','"el otro progenitor" o "su padre", en tono neutro','opciones de pago y entrada accesibles'],
+      evitar:['"familia rota", "hogar desestructurado"','criticar al ex o tomar partido','"madre soltera" como etiqueta','dar por hecho que hay una pareja en casa']}}
+};
+
+P.forEach(p=>{p.retina=R[p.id]; Object.assign(p,X[p.id]);});
 
 function figure(f){
   const skin='#e2c6ad', skinD='#c9a88c';
@@ -483,7 +581,7 @@ function figure(f){
     + '</svg>';
 }
 
-const tabs=[['perfil','Perfil'],['datos','Datos que la sostienen'],['redes','Redes sociales'],['ads','Anuncios'],['retina','Contenidos RETINA'],['prod','Escalera de productos']];
+const tabs=[['perfil','Perfil'],['empatia','Mapa de empatía'],['voz','Voz de la clienta'],['datos','Datos'],['redes','Redes sociales'],['jornada','Jornada de compra'],['ads','Anuncios'],['refs','Referencias del mercado'],['retina','Contenidos RETINA'],['lenguaje','Lenguaje'],['prod','Productos']];
 let cur=P[0], curTab='perfil', curR=0;
 try{const s=localStorage.getItem('fe-persona'); if(s){const f=P.find(p=>p.id===s); if(f) cur=f;}}catch(e){}
 
@@ -495,24 +593,34 @@ function renderPicker(){
   document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{cur=P.find(p=>p.id===b.dataset.id); try{localStorage.setItem('fe-persona',cur.id)}catch(e){} curR=0; renderPicker(); renderPanel();});
 }
 
-function body(){
-  const p=cur;
-  if(curTab==='perfil') return '<div class="cols">'
+function body(p,tab,ri){
+  if(tab==='empatia'){const e=p.emp, q=[['Piensa',e.piensa],['Siente',e.siente],['Dice',e.dice],['Hace',e.hace],['Oye',e.oye],['Ve',e.ve]];
+    return '<div class="emp">'+q.map(x=>'<div class="box"><h4>'+x[0]+'</h4><ul>'+x[1].map(y=>'<li>'+esc(y)+'</li>').join('')+'</ul></div>').join('')+'</div>'
+     + '<div class="cols" style="margin-top:14px"><div class="box dolor"><h4>Su mayor dolor</h4><p>'+esc(e.dolor)+'</p></div><div class="box gana"><h4>Lo que quiere ganar</h4><p>'+esc(e.gana)+'</p></div></div>'
+     + '<p class="foot">Síntesis de las respuestas de la encuesta de esta persona. En «Dice», las frases son literales y anónimas; en «Piensa», son una síntesis nuestra.</p>';}
+  if(tab==='voz') return '<div class="mural">'+p.voz.map(v=>'<figure class="q"><blockquote>“'+esc(v)+'”</blockquote></figure>').join('')+'</div>'
+     + '<p class="foot">Respuestas literales a "¿Qué es lo que más te preocupa hoy en tu relación familiar?", con corrección ortográfica mínima y sin ningún dato que identifique a la persona. Sirven como ganchos de anuncio tal cual.</p>';
+  if(tab==='jornada') return '<div class="jor">'+p.jor.map((j,i)=>'<div class="st"><div class="n">'+(i+1)+'</div><h4>'+esc(j[0])+'</h4><p><b>Qué hace:</b> '+esc(j[1])+'</p><p class="bar-r"><b>Dónde se frena:</b> '+esc(j[2])+'</p><p class="bar-g"><b>Qué la desbloquea:</b> '+esc(j[3])+'</p></div>').join('')+'</div>';
+  if(tab==='refs') return '<div class="cols">'+p.refs.map(r=>'<div class="ad"><span class="tag t-dato">'+esc(r[0])+'</span><div class="hook">'+esc(r[1])+'</div><p style="color:var(--mut);font-size:14px;margin-bottom:10px">'+esc(r[2])+'</p><a href="'+esc(r[3])+'" target="_blank" rel="noopener noreferrer">Ver en la Biblioteca de anuncios de Meta →</a></div>').join('')+'</div>'
+     + '<p class="foot">Anuncios activos en España encontrados en la Biblioteca de anuncios de Meta el 03/12/2026. Son referencias para estudiar ángulo y formato, no para copiar.</p>';
+  if(tab==='lenguaje') return '<div class="cols"><div class="box gana"><h4>Usar</h4><ul>'+p.len.usar.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div class="box dolor"><h4>Evitar</h4><ul>'+p.len.evitar.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>'
+     + '<p class="foot">El 89 % de quienes indicaron país es de España: el texto va en español de España (móvil, instituto, ordenador, vosotros).</p>';
+  if(tab==='perfil') return '<div class="cols">'
     + '<div class="box"><h4>Dolores</h4><ul>'+p.dolores.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'
     + '<div class="box"><h4>Deseos</h4><ul>'+p.deseos.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'
     + '<div class="box"><h4>Objeciones</h4><ul>'+p.objeciones.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>';
-  if(curTab==='datos') return '<div class="cols">'+p.evid.map(e=>'<div class="box"><span class="tag '+(e[0]==='dato'?'t-dato">Dato':'t-hip">Hipótesis')+'</span><p>'+esc(e[1])+'</p></div>').join('')+'</div>';
-  if(curTab==='redes') return '<div class="cols"><div class="box"><h4>Dónde consume contenido</h4>'
+  if(tab==='datos') return '<div class="cols">'+p.evid.map(e=>'<div class="box"><span class="tag '+(e[0]==='dato'?'t-dato">Dato':'t-hip">Hipótesis')+'</span><p>'+esc(e[1])+'</p></div>').join('')+'</div>';
+  if(tab==='redes') return '<div class="cols"><div class="box"><h4>Dónde consume contenido</h4>'
     + p.redes.map(r=>'<div class="bar"><span>'+r[0]+'</span><span class="tr"><span class="fl" style="width:'+r[1]+'%"></span></span><em>'+r[1]+' %</em></div>').join('')
     + '<p style="color:var(--mut2);font-size:12px;margin-top:8px">Porcentaje de la persona que dice consumir contenido en ese canal (pregunta "¿Dónde sueles consumir contenido?", respuesta múltiple). Facebook no era una opción de la encuesta.</p></div>'
     + '<div class="box"><h4>Cómo usarlo</h4><p>'+esc(p.redesNota)+'</p></div></div>';
-  if(curTab==='ads') return '<div class="cols">'+p.ads.map(a=>'<div class="ad"><span class="tag t-dato">'+esc(a.tipo)+'</span><div class="hook">'+esc(a.hook)+'</div><dl><dt>Formato</dt><dd>'+esc(a.formato)+'</dd><dt>Público</dt><dd>'+esc(a.publico)+'</dd><dt>CTA</dt><dd>'+esc(a.cta)+'</dd></dl></div>').join('')+'</div>';
-  if(curTab==='retina') return '<div class="note-ej"><b>Ejemplos.</b> Estos guiones muestran cómo aplicar cada función del método RETINA a esta persona. Son una referencia para el equipo de contenido, no piezas aprobadas: se adaptan a la voz de Vicent antes de grabar.</div>'
-    + '<div class="rtabs">'+p.retina.map((r,i)=>'<button data-r="'+i+'" aria-selected="'+(i===curR)+'"><span class="L">'+r.L+'</span>'+esc(r.n)+'</button>').join('')+'</div>'
-    + (()=>{const r=p.retina[curR]; return '<div class="script"><div class="shead"><span class="tag t-hip">Ejemplo</span><span class="tag t-dato">'+esc(r.f)+'</span><h4>'+esc(r.n)+'</h4><p>'+esc(r.obj)+'</p></div>'
+  if(tab==='ads') return '<div class="cols">'+p.ads.map(a=>'<div class="ad"><span class="tag t-dato">'+esc(a.tipo)+'</span><div class="hook">'+esc(a.hook)+'</div><dl><dt>Formato</dt><dd>'+esc(a.formato)+'</dd><dt>Público</dt><dd>'+esc(a.publico)+'</dd><dt>CTA</dt><dd>'+esc(a.cta)+'</dd></dl></div>').join('')+'</div>';
+  if(tab==='retina') return '<div class="note-ej"><b>Ejemplos.</b> Estos guiones muestran cómo aplicar cada función del método RETINA a esta persona. Son una referencia para el equipo de contenido, no piezas aprobadas: se adaptan a la voz de Vicent antes de grabar.</div>'
+    + '<div class="rtabs">'+p.retina.map((r,i)=>'<button data-r="'+i+'" aria-selected="'+(i===ri)+'"><span class="L">'+r.L+'</span>'+esc(r.n)+'</button>').join('')+'</div>'
+    + (()=>{const r=p.retina[ri]; return '<div class="script"><div class="shead"><span class="tag t-hip">Ejemplo</span><span class="tag t-dato">'+esc(r.f)+'</span><h4>'+esc(r.n)+'</h4><p>'+esc(r.obj)+'</p></div>'
       + '<table class="stbl"><tr><th>Momento</th><th>Qué se ve</th><th>Qué se dice</th></tr>'+r.guion.map(g=>'<tr><td><b>'+esc(g[0])+'</b></td><td>'+esc(g[1])+'</td><td>'+(g[2]?'<i>'+esc(g[2])+'</i>':'<span style="color:var(--mut2)">—</span>')+'</td></tr>').join('')+'</table>'
       + '<div class="prodn"><b>Cómo producirlo:</b> '+esc(r.prod)+'</div></div>';})();
-  if(curTab==='prod') return '<div class="ladder">'+p.prod.map(s=>'<div class="step'+(s[0]==='Estándar'?' core':'')+'"><span class="lvl">'+esc(s[0])+'</span><div class="price">'+esc(s[1])+'</div><p style="color:var(--mut);font-size:14px">'+esc(s[2])+'</p></div>').join('')+'</div>'
+  if(tab==='prod') return '<div class="ladder">'+p.prod.map(s=>'<div class="step'+(s[0]==='Estándar'?' core':'')+'"><span class="lvl">'+esc(s[0])+'</span><div class="price">'+esc(s[1])+'</div><p style="color:var(--mut);font-size:14px">'+esc(s[2])+'</p></div>').join('')+'</div>'
     + '<p style="color:var(--mut2);font-size:12.5px;margin-top:12px">Rangos de referencia en euros: low hasta ~100 € (99 € sigue siendo low ticket en España), medio 100-1.000 €, high más de 1.000 € por encima del producto estándar.</p>';
 }
 
@@ -526,7 +634,7 @@ function renderPanel(){
     + [['Edad',p.edad],['Hijos',p.hijos],['Ingresos del hogar',p.renta],['Dónde vive',p.lugar],['Decisión y apoyo',p.trabajo],['Cómo compra',p.compra]].map(f=>'<div class="fact"><span>'+f[0]+'</span><b>'+esc(f[1])+'</b></div>').join('')
     + '</div></div></div>'
     + '<div class="tabs" role="tablist">'+tabs.map(t=>'<button role="tab" aria-selected="'+(t[0]===curTab)+'" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>'
-    + '<div class="tabbody">'+body()+'</div>';
+    + '<div class="tabbody">'+body(p,curTab,curR)+'</div>';
   document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{curTab=b.dataset.t; renderPanel();});
   document.querySelectorAll('.rtabs button').forEach(b=>b.onclick=()=>{curR=+b.dataset.r; renderPanel();});
 }
@@ -536,6 +644,12 @@ document.getElementById('cmp').innerHTML = '<tr><th>Persona</th><th>Peso</th><th
 
 renderPicker(); renderPanel();
 
+function buildPrint(){
+  document.getElementById('printall').innerHTML = P.map(p=>'<section class="pp"><div class="phead"><div class="figure">'+figure(p.fig)+'</div><div class="pinfo"><h3>'+esc(p.nombre)+'</h3><div class="role">'+esc(p.role)+'</div><blockquote>“'+esc(p.quote)+'”</blockquote><p>'+esc(p.share)+'</p></div></div>'
+    + tabs.map(t=>'<div class="ptab"><h2>'+t[1]+'</h2>'+(t[0]==='retina'? p.retina.map((r,i)=>body(p,'retina',i)).join('') : body(p,t[0],0))+'</div>').join('')+'</section>').join('');
+}
+window.addEventListener('beforeprint',buildPrint);
+document.getElementById('pdf').onclick=()=>{buildPrint(); window.print();};
 document.getElementById('theme').onclick=()=>{const r=document.documentElement; const d=r.dataset.theme==='light'?'dark':'light'; r.dataset.theme=d;};
 </script>
 </body>
