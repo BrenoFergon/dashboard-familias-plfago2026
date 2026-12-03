@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personas Familias Estelares</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f1a; --sb:#0d1320; --sb2:#18202f; --card:#121a29; --card2:#172133;
+  --bd:rgba(255,255,255,.08); --tx:#eef1f7; --mut:#9aa4b8; --mut2:#6b7489;
+  --g1:#00c98a; --g2:#00e5a0; --gd:rgba(0,229,160,.12);
+  --hot:#e05a8a; --blue:#3b82f6; --amber:#f5a623; --r:14px;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f4f5f8; --sb:#0d1320; --sb2:#18202f; --card:#ffffff; --card2:#f8f9fb;
+    --bd:#e6e8ee; --tx:#14151e; --mut:#5d6378; --mut2:#8b8fa8; --gd:rgba(0,201,138,.10);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f4f5f8; --card:#ffffff; --card2:#f8f9fb; --bd:#e6e8ee; --tx:#14151e; --mut:#5d6378; --mut2:#8b8fa8; --gd:rgba(0,201,138,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--font);font-size:15px;line-height:1.55}
+a{color:var(--g1)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+/* header */
+.top{background:var(--sb);color:#fff;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.top svg{height:22px;width:134px;flex:none}
+.top .cli{font-size:12px;color:#9aa4b8;letter-spacing:.08em;text-transform:uppercase}
+.top button{background:transparent;border:1px solid rgba(255,255,255,.15);color:#cfd5e2;border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+/* hero */
+.hero{background:radial-gradient(ellipse 60% 80% at 85% 0%,rgba(0,229,160,.16),transparent 60%),var(--sb);color:#fff;padding:56px 0 48px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.25);padding:4px 10px;border-radius:99px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;font-weight:900;letter-spacing:-.02em;margin:16px 0 14px;max-width:860px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#b9c1d3;max-width:760px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:32px}
+.kpi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:26px;font-weight:800;color:#fff}
+.kpi span{font-size:12px;color:#9aa4b8}
+.warn{margin-top:22px;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.35);color:#f6d79b;border-radius:12px;padding:12px 14px;font-size:13.5px}
+/* sections */
+section{padding:48px 0}
+h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:24px;max-width:760px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px}
+.card h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.card p,.card li{color:var(--mut);font-size:14px}
+.card ul{padding-left:18px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 9px;margin:0 6px 6px 0}
+.t-dato{background:var(--gd);color:var(--g1)}
+.t-hip{background:rgba(245,166,35,.14);color:var(--amber)}
+.t-pend{background:rgba(224,90,138,.14);color:var(--hot)}
+/* persona picker */
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:22px}
+.pick{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;transition:border-color .2s,transform .2s}
+.pick:hover{transform:translateY(-2px)}
+.pick[aria-selected="true"]{border-color:var(--g1);box-shadow:0 0 0 1px var(--g1) inset}
+.pick .mini{width:46px;height:62px;flex:none}
+.pick b{display:block;font-size:15px}
+.pick small{color:var(--mut);font-size:12.5px}
+.pick .share{font-size:11px;color:var(--g1);font-weight:700}
+/* persona panel */
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:20px;overflow:hidden}
+.phead{display:grid;grid-template-columns:260px 1fr;gap:0}
+.figure{background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(0,229,160,.18),transparent 70%),var(--sb);display:flex;align-items:flex-end;justify-content:center;padding:20px 10px 0;min-height:340px}
+.figure svg{width:200px;height:auto}
+.pinfo{padding:24px}
+.pinfo h3{font-size:28px;font-weight:900;letter-spacing:-.01em}
+.pinfo .role{color:var(--g1);font-weight:700;font-size:14px;margin:2px 0 12px}
+.pinfo blockquote{border-left:3px solid var(--g1);padding:6px 0 6px 14px;margin:12px 0;color:var(--tx);font-size:16px;font-style:italic}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.fact{background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.fact span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut2);font-weight:700}
+.fact b{font-size:14px;font-weight:600}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);background:var(--card2);padding:0 12px;scrollbar-width:none}
+.tabs button{all:unset;cursor:pointer;white-space:nowrap;padding:14px 14px;font-weight:600;font-size:14px;color:var(--mut);border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--tx);border-color:var(--g1)}
+.tabbody{padding:24px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:16px}
+.box h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut2);margin-bottom:8px}
+.box ul{padding-left:18px}
+.box li{margin:4px 0;font-size:14px}
+.bar{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+.bar .tr{display:block;height:10px;background:var(--bd);border-radius:99px;overflow:hidden}
+.bar .fl{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g2));border-radius:99px}
+.bar em{font-style:normal;color:var(--mut);font-size:13px;text-align:right}
+.ad{background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:16px}
+.ad .hook{font-size:16px;font-weight:700;margin:8px 0}
+.ad dl{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:13.5px}
+.ad dt{color:var(--mut2);font-weight:600}
+.ad dd{color:var(--mut)}
+.retina{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.rl{display:flex;gap:12px;background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.rl .L{flex:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#07211a;font-weight:900;display:grid;place-items:center;font-size:18px}
+.rl b{display:block;font-size:14px}
+.rl small{display:block;color:var(--mut2);font-size:12px;margin-bottom:4px}
+.rl p{color:var(--mut);font-size:13.5px}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.step{border-radius:12px;padding:16px;border:1px solid var(--bd);background:var(--card2);position:relative}
+.step .lvl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.step .price{font-size:24px;font-weight:900;margin:4px 0}
+.step.core{border-color:var(--g1);background:linear-gradient(180deg,var(--gd),transparent)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut2)}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:var(--r)}
+.note-ej{background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.35);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:14px}
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.rtabs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:6px 12px 6px 6px;font-size:13.5px;font-weight:600;color:var(--mut)}
+.rtabs button[aria-selected="true"]{border-color:var(--g1);color:var(--tx)}
+.rtabs .L{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#07211a;font-weight:900;display:grid;place-items:center}
+.script{background:var(--card2);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.shead{padding:16px 16px 6px}.shead h4{font-size:18px;margin:4px 0}.shead p{color:var(--mut);font-size:14px}
+.stbl td,.stbl th{font-size:13.5px}.stbl td:first-child{white-space:nowrap;width:90px}
+.stbl i{color:var(--tx)}
+.prodn{padding:14px 16px;border-top:1px solid var(--bd);font-size:13.5px;color:var(--mut)}
+@media (max-width:720px){.stbl,.stbl tbody,.stbl tr,.stbl td{display:block;width:100%}.stbl tr:first-child{display:none}.stbl td{border:0;padding:4px 16px}.stbl tr{border-bottom:1px solid var(--bd);padding:8px 0}}
+footer{background:var(--sb);color:#9aa4b8;padding:28px 0;font-size:13px;margin-top:24px}
+@media (max-width:720px){
+  .top .cli{display:none}
+  .figure{min-height:220px}
+  .phead{grid-template-columns:1fr}
+  .figure{min-height:260px}
+  .figure svg{width:150px}
+  .bar{grid-template-columns:90px 1fr 40px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <svg viewBox="0 0 220 36" role="img" aria-label="Fortraffic"><text y="28" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="30" letter-spacing="-1"><tspan fill="#ffffff">FOR</tspan><tspan fill="#00c98a">TR</tspan><tspan fill="#00d494">A</tspan><tspan fill="#00de9d">F</tspan><tspan fill="#00e5a0">FIC</tspan></text></svg>
+    <span class="cli">Familias Estelares · Estudio de personas</span>
+    <button id="theme" type="button">Tema</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Estudio de personas · diciembre 2026</span>
+    <h1>Quién compra <em>Atmósfera</em> y cómo hablarle a cada una</h1>
+    <p>Cruzamos las encuestas de ocho lanzamientos (abril 2025 a agosto 2026) con la base de alumnos de Atmósfera y con el mercado español de redes sociales. El resultado son tres personas prioritarias, cada una con su perfil, los datos que la sostienen, dónde consume contenido, qué anuncios y contenidos RETINA le corresponden y qué productos le venderíamos.</p>
+    <div class="kpis">
+      <div class="kpi"><b>1.785</b><span>personas encuestadas en 8 lanzamientos</span></div>
+      <div class="kpi"><b>330</b><span>alumnos únicos · 90 con encuesta cruzada</span></div>
+      <div class="kpi"><b>92 %</b><span>mujeres · 70 % entre 45 y 54 años</span></div>
+      <div class="kpi"><b>2,6x</b><span>más conversión en madres de 55-64 años</span></div>
+      <div class="kpi"><b>3,3x</b><span>más conversión si ya seguía a Vicent</span></div>
+    </div>
+  </div>
+</div>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Lo que dicen los datos</h2>
+    <p class="sub">"Conversión" aquí es el porcentaje de encuestados que aparece en la lista de alumnos (cruce por email). Es un indicador de quién compra, no la tasa de venta del lanzamiento: el lanzamiento de agosto 2026 aún no está reflejado del todo en la lista.</p>
+    <div class="grid g4">
+      <div class="card"><span class="tag t-dato">Edad</span><h3>La madre de 55-64 compra 2,6 veces más</h3><p>Es el 11 % de los leads y el 27 % de los alumnos. Con ingresos de 2.000-4.000 €, el 23 % de ellas se convierte en alumna. La de 35-44 es el 18 % de los leads y solo el 9 % de los alumnos.</p></div>
+      <div class="card"><span class="tag t-dato">Ingresos</span><h3>El filtro más fuerte es la renta</h3><p>2.000-4.000 €: 9,3 % de conversión. Menos de 1.000 €: 1,1 %. El 20 % de los leads está por debajo de 1.000 € y casi no compra un producto de 2.597 €.</p></div>
+      <div class="card"><span class="tag t-dato">Confianza</span><h3>Quien ya seguía a Vicent compra el triple</h3><p>Llegar por anuncio: 3,4 %. Ya seguía a Vicent: 11,2 %. Recomendación: 11,0 %. Podcast o entrevista: 14,0 %. El contenido orgánico es el que cierra la venta.</p></div>
+      <div class="card"><span class="tag t-dato">Urgencia</span><h3>El dolor viejo vende, el reciente no</h3><p>"Hace varios años" que necesita un cambio: 7,1 %. "Hace solo unos meses": 0,5 %. Y quien dice que "no hay consenso en casa" convierte 9,7 % (en pareja).</p></div>
+      <div class="card"><span class="tag t-dato">Dolor</span><h3>Pantallas, límites y falta de respeto</h3><p>El uso de pantallas aparece en el 70 % de las respuestas, seguido de "que no me escuche o no me respete" (52 %), límites (51 %) y discusiones constantes (50 %).</p></div>
+      <div class="card"><span class="tag t-dato">Soledad</span><h3>El 40 % se siente sola en su rol</h3><p>Sube al 72 % entre madres separadas o solteras. Comunidad y acompañamiento son parte del producto, no un extra.</p></div>
+      <div class="card"><span class="tag t-dato">Consumo</span><h3>Instagram primero, YouTube y WhatsApp después</h3><p>Dónde consumen contenido: Instagram 65 %, YouTube 37 %, WhatsApp 23 %. Entre alumnos, el email sube del 14 % al 31 % y WhatsApp al 37 %.</p></div>
+      <div class="card"><span class="tag t-dato">Alto ticket</span><h3>Hay demanda de atención individual</h3><p>Donde se preguntó, el 10 % de los alumnos pidió una llamada para analizar su caso (2,5 % del total de leads). Es la puerta para una mentoría de alto valor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Fuentes</h2>
+    <div class="grid g3">
+      <div class="card"><span class="tag t-dato">Encuestas</span><h3>8 lanzamientos, 1.947 respuestas</h3><ul>
+        <li>ABR25, JUN25, AGO25, SEP25, DIC25, FEB26, JUN26 y AGO26.</li>
+        <li>1.785 personas únicas (última respuesta por email).</li>
+        <li>España 89 % de quienes indicaron país; México, Venezuela, Colombia y Perú, el resto.</li></ul></div>
+      <div class="card"><span class="tag t-dato">Alumnos</span><h3>Base de Atmósfera 2025-2026</h3><ul>
+        <li>343 registros, 330 personas únicas, 97 % con teléfono de España.</li>
+        <li>Cruce con encuestas por email, sin exponer datos personales.</li>
+        <li>Debriefing PLF 2026: 177 ventas en 4 lanzamientos; ticket de Atmósfera 2.0, 2.597 €.</li></ul></div>
+      <div class="card"><span class="tag t-dato">Mercado</span><h3>IAB Spain 2026 y Hotmart</h3><ul>
+        <li>WhatsApp 94 %, Instagram 77 %, YouTube 73 %, Facebook 56 %, TikTok 41 % de los internautas.</li>
+        <li>Facebook: la Gen X es el 37 % de su base y los boomers el 25 %.</li>
+        <li>Precios de infoproducto en euros: low hasta ~100 €, medio 100-1.000 €, high más de 1.000 €.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Las tres personas</h2>
+    <p class="sub">Elige una persona. Dentro de ella, cada pestaña muestra cómo usar lo que descubrimos: redes, anuncios, contenidos y productos.</p>
+    <div class="picker" id="picker" role="tablist" aria-label="Personas"></div>
+    <div class="panel" id="panel"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Comparativo rápido</h2>
+    <p class="sub">Lectura de una línea por persona, para decidir presupuesto y calendario.</p>
+    <div class="tbl"><table id="cmp"></table></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Cómo usar este estudio</h2>
+    <p class="sub">Tres decisiones que salen directamente de los datos.</p>
+    <div class="grid g3">
+      <div class="card"><span class="tag t-dato">Presupuesto</span><h3>Pagar por la lead que compra</h3><p>Optimizar las campañas hacia Carmen con renta de 2.000 € o más y hacia Pilar (55-64). Bajar el peso de la lead de menos de 1.000 €, que convierte 1,1 %, o llevarla al low ticket y al Club.</p></div>
+      <div class="card"><span class="tag t-dato">Contenido</span><h3>El orgánico cierra la venta</h3><p>Quien ya seguía a Vicent compra 3,3 veces más. Las campañas de distribución de contenido (RETINA) entre lanzamientos son inversión en conversión, no en "marca".</p></div>
+      <div class="card"><span class="tag t-hip">Hipótesis a testar</span><h3>Abrir la escalera de productos</h3><p>Hoy hay un producto de 2.597 € y el Club de 67 €/mes. Un low ticket y el Club captarían a Elena; una mentoría de alto valor atendería a quien pide llamada. Validar con una preventa antes de producir.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Estudio preparado por Fortraffic para Familias Estelares · 03/12/2026 · Solo datos agregados: ningún dato personal de leads ni de alumnos aparece en esta página.</div></footer>
+
+<script>
+const P = [
+ {id:'carmen', nombre:'Carmen', share:'44 % de los leads · 46 % de los alumnos', role:'La madre en pareja con un adolescente de 13-15 años',
+  edad:'45-54 años (100 %)', hijos:'2 hijos (59 %); el mayor de 13-15 años (38 %)', renta:'2.000-4.000 € (32 %) o 1.000-2.000 € (31 %)', lugar:'España; vive en pareja (90 %)',
+  trabajo:'Decide con su pareja (58 %), pero el 22 % dice que no hay consenso', compra:'Conversión 5,2 %; 8,1 % si el hogar gana 2.000-4.000 €',
+  quote:'No sé cómo decir las cosas sin enfadarlo o sin enfadarme yo.',
+  fig:{g:'f', top:'#2f6f73', bottom:'#1f2a3d', hair:'medium', style:'blazer', inner:'#f3efe8', lower:'trousers', acc:'bag'},
+  dolores:['El uso de pantallas (72 %)','Discusiones constantes y mal ambiente (50 %)','Que no la escuche o no la respete (50 %)','No sabe cómo poner límites (49 %)'],
+  deseos:['Aprender herramientas prácticas (82 %)','Mejorar la comunicación con su hijo (75 %)','Romper patrones que ve en casa (62 %)','Sentirse más segura como madre (50 %)'],
+  objeciones:['No sabía por dónde empezar (45 %)','Pensaba que se pasaría solo (38 %)','No encontraba algo que le resonara (33 %)','"¿Mi pareja se va a implicar?"'],
+  evid:[['dato','Es el grupo más grande: 788 de 1.785 encuestados y 41 de los 90 alumnos cruzados.'],['dato','Su relación con el hijo es "buena, pero con altibajos" (53 %) o "tensa o distante" (25 %).'],['dato','Cuando no hay consenso en la pareja, la conversión de las madres en pareja sube a 9,7 %.'],['dato','77 % llegó por un anuncio; solo 15 % ya seguía a Vicent.']],
+  redes:[['Instagram',68],['YouTube',34],['WhatsApp',21],['Email',15],['Libros',6]],
+  redesNota:'Llega por un Reel o Story y se informa en YouTube. Es la persona de escala: Instagram para captar, WhatsApp y email para nutrir. Facebook no era opción en la encuesta; por IAB, sigue siendo ubicación barata de remarketing para la Gen X.',
+  ads:[
+   {tipo:'Captación PLF · frío',hook:'"Si cada conversación con tu hijo termina en pelea por el móvil, el problema no es el móvil."',formato:'Reel 30-45 s de Vicent, cara a cámara',publico:'Lookalike de alumnos (ROAS 5,13x en oct/26) + mujeres 45-54',cta:'Apúntate a la masterclass gratuita'},
+   {tipo:'Captación PLF · pareja',hook:'"Tú pones el límite, tu pareja lo quita. Así no hay adolescente que respete nada."',formato:'Carrusel de 7 tarjetas',publico:'Engajamiento 30 días IG+FB (ROAS 4,92x)',cta:'Ver la clase con tu pareja'},
+   {tipo:'Venta · carrito abierto',hook:'"Lo que cambió en casa de las familias que ya hicieron Atmósfera."',formato:'Vídeo de testimonios',publico:'Registradas que vieron 50 % o más de una clase',cta:'Reserva tu plaza'}],
+  retina:[
+   ['R','Relacionamiento','Vicent cuenta una tarde real con su hijo y el móvil: qué dijo mal y qué cambió.'],
+   ['E','Engajamiento','Story: "¿Quién pone los límites del móvil en tu casa? Tú / tu pareja / nadie".'],
+   ['T','Transformación','Carrusel: "Acuerdo de pantallas en 3 pasos que se negocia, no se impone".'],
+   ['I','Interacción 1x1','"Comenta PANTALLAS y te mando el acuerdo familiar."'],
+   ['N','Niveles de conciencia','Para quien "pensaba que se pasaría solo": "La adolescencia no se pasa sola, se acompaña".'],
+   ['A','Autoridad','Cifras reales del programa: familias acompañadas y antes y después de una alumna, con permiso.']],
+  prod:[['Low','27-47 €','Acuerdo familiar de pantallas + clase grabada "Límites sin guerra"'],['Medio','197-397 €','Taller en pareja de 4 semanas "Un mismo criterio en casa"'],['Estándar','2.597 €','Atmósfera 2.0 (con acceso para la pareja)'],['High','4.500-6.000 €','Mentoría familiar de 3 meses con sesiones individuales']]},
+
+ {id:'pilar', nombre:'Pilar', share:'10 % de los leads · 24 % de los alumnos', role:'La madre de 55-64 con un hijo mayor que se le escapa',
+  edad:'55-64 años', hijos:'1 hijo (48 %); 16-18 (26 %) o mayor de 18 (26 %)', renta:'1.000-2.000 € (38 %) o 2.000-4.000 € (25 %)', lugar:'España; en pareja (49 %), separada (20 %) o soltera (19 %)',
+  trabajo:'Decide sola (39 %); el 47 % se siente bastante sola', compra:'Conversión 12,9 %; 23 % si el hogar gana 2.000-4.000 €',
+  quote:'Que no nos entendamos y que nos distanciemos.',
+  fig:{g:'f', top:'#6b4e8a', bottom:'#2a2f3a', hair:'bob', hairC:'#8c8580', style:'cardigan', inner:'#e6e1ea', lower:'skirt', acc:'scarf'},
+  dolores:['Falta de comunicación (48 %)','Que no la escuche o no la respete (50 %)','Relación tensa (30 %) o casi sin comunicación (22 %)','Lleva años intentándolo: 54 % dice "hace varios años"'],
+  deseos:['Mejorar la comunicación con su hijo (81 %)','Herramientas prácticas (76 %)','Romper patrones (58 %)','Que su hijo "salga adelante" y sea feliz'],
+  objeciones:['No sabía por dónde empezar (47 %)','No encontraba algo que le resonara (37 %)','"¿Todavía estoy a tiempo con un hijo de 19?"','Desconfía del marketing con prisa'],
+  evid:[['dato','Es el 11 % de los leads pero el 27 % de los alumnos que respondieron la encuesta.'],['dato','55-64 con hijo de 18+: 20,8 % de conversión. Con 2.000-4.000 €: 23,1 %.'],['dato','20 % ya seguía a Vicent antes del lanzamiento, el doble que las demás.'],['dato','En la lista de alumnos predominan nombres tradicionales y emails de Hotmail y Yahoo.']],
+  redes:[['Instagram',56],['YouTube',44],['WhatsApp',33],['Email',19],['Libros',9]],
+  redesNota:'La persona más "escuchadora": más YouTube, WhatsApp, email y libros que las demás. Contenido largo y sereno. Por IAB, Facebook concentra Gen X y boomers: es su segunda red para anuncios.',
+  ads:[
+   {tipo:'Captación PLF · frío',hook:'"Tu hijo ya tiene 18 y sientes que lo has perdido. No es tarde."',formato:'Vídeo de 60-90 s, tono sereno',publico:'Mujeres 55-64, Lookalike de alumnos, ubicaciones Facebook + Instagram',cta:'Masterclass gratuita'},
+   {tipo:'Remarketing de autoridad',hook:'"Lo que aprendí acompañando a madres que llevaban años sin hablar con su hijo."',formato:'Entrevista o podcast recortado',publico:'Vistas de vídeo de YouTube e Instagram',cta:'Escuchar el episodio completo'},
+   {tipo:'Venta · llamada',hook:'"Si quieres analizar tu caso, hablemos 20 minutos."',formato:'Story + email',publico:'Registradas 55+ con ingresos 2.000 €+',cta:'Agendar llamada'}],
+  retina:[
+   ['R','Relacionamiento','Vicent habla de los errores que cometió y de cómo los reparó con su hijo ya mayor.'],
+   ['E','Engajamiento','"¿Qué le dirías hoy a tu hijo si supieras que te va a escuchar?"'],
+   ['T','Transformación','Vídeo largo en YouTube: cómo reabrir la conversación con un hijo mayor de edad.'],
+   ['I','Interacción 1x1','"Responde HABLAR y te mando la guía para la primera conversación."'],
+   ['N','Niveles de conciencia','Para consciente del problema: "Nunca es tarde para reparar un vínculo".'],
+   ['A','Autoridad','Testimonio de una alumna de 58 años que recuperó la relación con su hijo.']],
+  prod:[['Low','37-67 €','Guía + audio "Reparar el vínculo con un hijo mayor"'],['Medio','297-497 €','Programa de 6 semanas "Hijos que se van de casa"'],['Estándar','2.597 €','Atmósfera 2.0'],['High','5.000-7.000 €','Mentoría individual con Vicent (la más alineada a quien pide llamada)']]},
+
+ {id:'elena', nombre:'Elena', share:'30 % de los leads · 24 % de los alumnos', role:'La madre separada que educa sola entre dos casas',
+  edad:'45-54 (69 %) o 35-44 (18 %)', hijos:'1 (47 %) o 2 hijos (43 %); de 13-15 años (40 %)', renta:'1.000-2.000 € (44 %); menos de 1.000 € (29 %)', lugar:'España; divorciada (70 %) o madre soltera (29 %)',
+  trabajo:'Decide sola (67 %); el 72 % se siente bastante sola', compra:'Conversión 4,1 %; separada que decide sola, 6,3 %',
+  quote:'Perdí su confianza después del divorcio y no sé cómo recuperarla.',
+  fig:{g:'f', top:'#b8603f', bottom:'#2b3a55', hair:'pony', hairC:'#5a3a28', style:'jacket', inner:'#f1f3f7', lower:'jeans', acc:'none'},
+  dolores:['Pantallas (69 %) y que no la respete (56 %)','Falta de autoridad: "me anula"','Relación tensa (31 %) o sin comunicación (15 %)','Culpa por la separación y criterios distintos en cada casa'],
+  deseos:['Herramientas prácticas (80 %)','Mejorar la comunicación (79 %)','Sentirse más segura como madre (60 %, la más alta)','No sentirse sola en esto'],
+  objeciones:['No sabía por dónde empezar (51 %)','No encontraba algo que le resonara (39 %)','"No me lo puedo permitir" (73 % gana menos de 2.000 €)','No tenía tiempo (12 %)'],
+  evid:[['dato','539 de 1.785 encuestados (30 %) están separados o crían solos; 22 de los 90 alumnos cruzados.'],['dato','El 72 % se siente bastante sola en su rol, frente al 24 % de Carmen.'],['dato','Madres solteras convierten 2,4 %; divorciadas que deciden solas, 6,3 %: la renta marca la diferencia.']],
+  redes:[['Instagram',63],['YouTube',41],['WhatsApp',22],['Email',13],['Libros',6]],
+  redesNota:'Busca compañía además de información: grupos, directos y comunidad. Podcast y reflexión profunda le interesan más que a la media (32 %).',
+  ads:[
+   {tipo:'Captación PLF · frío',hook:'"Educar sola no significa educar sin autoridad."',formato:'Reel 30 s con texto grande',publico:'Mujeres 40-54, intereses familia monoparental y crianza',cta:'Masterclass gratuita'},
+   {tipo:'Captación low ticket',hook:'"Dos casas, dos reglas: cómo mantener tu lugar sin pelear con tu ex."',formato:'Carrusel + guía de 27 €',publico:'Advantage+ con exclusión de alumnos',cta:'Descargar la guía'},
+   {tipo:'Club YOCONATI',hook:'"Una comunidad de madres que entienden lo que vives."',formato:'Story con testimonio de miembro',publico:'Registradas del PLF que no compraron',cta:'Únete por 67 €/mes'}],
+  retina:[
+   ['R','Relacionamiento','Historia de una alumna separada (con permiso): de "me anula" a "me escucha".'],
+   ['E','Engajamiento','"¿Las reglas de tu casa y las de la otra casa se parecen? Sí / No / Ni de lejos".'],
+   ['T','Transformación','Vídeo: 3 frases para recuperar autoridad sin gritar.'],
+   ['I','Interacción 1x1','"Escribe DOSCASAS y te mando la guía de acuerdos."'],
+   ['N','Niveles de conciencia','Para inconsciente: "Tu hijo no te falta al respeto, te está poniendo a prueba".'],
+   ['A','Autoridad','Directo con una psicóloga invitada sobre adolescencia y divorcio.']],
+  prod:[['Low','27 €','Guía "Dos casas, un mismo hijo"'],['Recurrente','67 €/mes','Club YOCONATI como comunidad y acompañamiento'],['Medio','197-297 €','Círculo grupal de 6 semanas para madres separadas'],['Estándar','2.597 €','Atmósfera 2.0 con pago fraccionado']]}
+];
+
+const R = {
+carmen:[
+ {L:'R',n:'Relacionamiento',f:'Reel 60-75 s',obj:'Que Carmen sienta que Vicent también ha pasado por esto.',
+  guion:[
+   ['0-3 s','Vicent a cámara, en la cocina. Texto en pantalla: "El día que le quité el móvil a mi hijo y fue peor".','"Hoy te cuento el día que le quité el móvil a mi hijo… y lo empeoré todo."'],
+   ['3-20 s','Plano medio, tono de confesión. B-roll: un móvil boca abajo sobre la mesa.','"Llegué cansado, lo vi en el sofá con la pantalla y exploté. Se lo quité delante de su hermana. Portazo. Tres días sin hablarme."'],
+   ['20-45 s','Vicent se acerca a cámara. Texto: "El problema no era el móvil".','"Tardé en entenderlo: el problema no era el móvil. Era que yo solo aparecía para quitarle cosas. Nunca para estar."'],
+   ['45-65 s','Plano cerrado. Texto con la frase clave.','"Esa noche llamé a su puerta y le dije: no vengo a quitarte nada, vengo a entender qué te pasa. Fue la primera conversación de verdad en meses."'],
+   ['65-75 s','Cierre a cámara.','"Si te ha pasado algo parecido, cuéntamelo en comentarios. Te leo."']],
+  prod:'Una toma con luz natural, sin música dramática. Subtítulos grandes (muchas lo ven sin sonido). Portada con la frase del gancho.'},
+ {L:'E',n:'Engajamiento',f:'Stories (4 pantallas)',obj:'Generar respuestas y señales para el algoritmo y para el remarketing.',
+  guion:[
+   ['Story 1','Fondo de color de marca. Texto: "Pregunta rápida para madres y padres de adolescentes".',''],
+   ['Story 2','Encuesta: "¿Quién pone los límites del móvil en tu casa?" Opciones: Yo / Mi pareja / Nadie / Depende del día.',''],
+   ['Story 3','Resultado del día anterior + vídeo de 15 s de Vicent comentándolo.','"El 40 % me dice que depende del día. Y eso, para un adolescente, significa que no hay límite."'],
+   ['Story 4','Caja de preguntas: "¿Qué discusión se repite en tu casa?"','']],
+  prod:'Publicar entre 21 y 22 h. Las respuestas a la caja de preguntas se guardan: son material literal para ganchos de anuncios.'},
+ {L:'T',n:'Transformación',f:'Carrusel de 8 tarjetas',obj:'Enseñar algo aplicable hoy y guardable.',
+  guion:[
+   ['Tarjeta 1','Portada: "El acuerdo de pantallas que se negocia (y por eso se cumple)". Foto de una mesa con dos móviles.',''],
+   ['Tarjeta 2','"Si lo impones, lo va a romper. Si lo negocia, lo va a defender."',''],
+   ['Tarjeta 3','Paso 1: Sentaos sin móviles y preguntad: "¿Para qué usas el móvil y qué es lo que más te importa?"',''],
+   ['Tarjeta 4','Paso 2: Proponed horarios entre los dos. Él propone primero.',''],
+   ['Tarjeta 5','Paso 3: Escribidlo y firmadlo. Con consecuencias que él mismo haya propuesto.',''],
+   ['Tarjeta 6','Error común: cambiar las reglas cuando estás enfadada.',''],
+   ['Tarjeta 7','Ejemplo de acuerdo rellenado (texto real, sin nombres).',''],
+   ['Tarjeta 8','CTA: "Guárdalo y compártelo con tu pareja: los dos tenéis que firmar".','']],
+  prod:'Tipografía grande, máximo 25 palabras por tarjeta. Paleta de marca. La tarjeta 7 es la que más se guarda: cuidarla.'},
+ {L:'I',n:'Interacción 1x1',f:'Reel 30-45 s + ManyChat',obj:'Abrir conversación por DM y captar el lead para la lista.',
+  guion:[
+   ['0-3 s','Vicent mostrando un folio. Texto: "Comenta PANTALLAS".','"Este papel acabó con las peleas por el móvil en muchas casas."'],
+   ['3-25 s','Vicent explica qué tiene la plantilla, señalando el folio.','"Es un acuerdo familiar de pantallas: horarios, zonas sin móvil y qué pasa si no se cumple. Lo rellenáis juntos en 20 minutos."'],
+   ['25-40 s','Cierre a cámara.','"Comenta PANTALLAS y te lo mando por mensaje, gratis."']],
+  prod:'Automatización en ManyChat con la palabra PANTALLAS: entrega la plantilla y pide el email. Medir comentarios, DMs y emails captados.'},
+ {L:'N',n:'Niveles de conciencia',f:'Reel 60 s',obj:'Mover a la que "pensaba que se pasaría solo" (38 %) a consciente del problema.',
+  guion:[
+   ['0-3 s','Texto grande: "La adolescencia no se pasa sola".','"Si estás esperando a que se le pase… tengo que decirte algo."'],
+   ['3-30 s','Vicent a cámara, tres señales en texto.','"Cuando ya no te cuenta nada, cuando todo acaba en discusión, cuando solo habla con la pantalla: eso no es una fase, es una distancia que crece."'],
+   ['30-50 s','B-roll de puerta cerrada, pasillo.','"Y cuanto más esperas, más cuesta volver a entrar."'],
+   ['50-60 s','Cierre.','"La buena noticia: se puede reparar. En la masterclass te enseño cómo. El enlace está en mi perfil."']],
+  prod:'Sirve también como anuncio de captación en frío. No asustar: nombrar el problema y abrir la salida en los últimos 10 s.'},
+ {L:'A',n:'Autoridad',f:'Imagen estática (testimonio)',obj:'Prueba social que cierra la venta.',
+  guion:[
+   ['Imagen','Fondo claro, comillas grandes. Frase literal de una alumna (con permiso): "En tres semanas volvimos a cenar sin móviles y sin gritos." Debajo: "Alumna de Atmósfera, 49 años, madre de un chico de 14".',''],
+   ['Pie de foto','Dos líneas de contexto + cifra del programa ("más de 330 familias han pasado por Atmósfera").','']],
+  prod:'Pedir permiso por escrito. Sin foto ni nombre de la alumna. Rotar uno por semana durante el carrito abierto.'}],
+
+pilar:[
+ {L:'R',n:'Relacionamiento',f:'Reel 75-90 s',obj:'Que Pilar sienta que su caso no es tarde.',
+  guion:[
+   ['0-4 s','Vicent sentado, plano sereno. Texto: "Me escribió una madre de 58 años".','"La semana pasada me escribió una madre de 58 años. Me decía: creo que ya es tarde."'],
+   ['4-35 s','Plano medio, sin cortes rápidos.','"Su hijo tiene 20. Hablan de lo justo. Ella siente que lo hizo todo lo mejor que supo, y aun así se le fue."'],
+   ['35-70 s','Texto en pantalla: "Nunca es tarde para reparar".','"Le respondí lo que te digo a ti: un hijo de 20 sigue necesitando a su madre. Lo que cambia es la forma. Ya no se trata de poner límites, se trata de volver a ser alguien con quien se puede hablar."'],
+   ['70-90 s','Cierre cálido.','"Si tu hijo ya es mayor y sientes que lo has perdido, quédate. Voy a hablar mucho de esto."']],
+  prod:'Ritmo lento, música suave. La historia es un caso compuesto (no identificar a nadie). Portada con texto grande y legible.'},
+ {L:'E',n:'Engajamiento',f:'Post de imagen con pregunta',obj:'Comentarios largos y conversación.',
+  guion:[
+   ['Imagen','Fondo liso, texto: "¿Qué le dirías hoy a tu hijo si supieras que te va a escuchar?"',''],
+   ['Pie de foto','"Escríbelo aquí. A veces, ponerlo en palabras es el primer paso para decírselo."','']],
+  prod:'Responder a cada comentario el primer día. Los mejores comentarios (anónimos) se convierten en un carrusel la semana siguiente.'},
+ {L:'T',n:'Transformación',f:'Vídeo de YouTube 10-12 min',obj:'Contenido largo para la persona que más consume YouTube (44 %) y email.',
+  guion:[
+   ['0-30 s','Gancho: "Cómo volver a hablar con un hijo que ya es mayor de edad".',''],
+   ['Bloque 1','Por qué los consejos para adolescentes no sirven a los 18+.',''],
+   ['Bloque 2','Las 3 conversaciones para reabrir el vínculo: pedir perdón sin justificarse, preguntar sin juzgar, proponer un plan juntos.',''],
+   ['Bloque 3','Qué no decir (frases que cierran la puerta).',''],
+   ['Cierre','Invitación a la masterclass y a la newsletter.','']],
+  prod:'Grabar con dos cámaras o recortar planos. Sacar 3 Reels de los mejores minutos. Enviar el enlace por email a la base de más de 6 meses.'},
+ {L:'I',n:'Interacción 1x1',f:'Carrusel de 5 tarjetas + DM',obj:'Conversaciones por mensaje con la persona que más pide llamada.',
+  guion:[
+   ['Tarjeta 1','"La primera frase para volver a hablar con tu hijo mayor".',''],
+   ['Tarjetas 2-4','Tres ejemplos de frases de apertura y por qué funcionan.',''],
+   ['Tarjeta 5','"Responde HABLAR y te mando la guía completa para esa primera conversación."','']],
+  prod:'ManyChat con la palabra HABLAR. En la secuencia, preguntar la edad del hijo y si quiere comentar su caso: así se detecta a quién ofrecer la mentoría.'},
+ {L:'N',n:'Niveles de conciencia',f:'Reel 60 s',obj:'Llevarla de consciente del problema a consciente de la solución.',
+  guion:[
+   ['0-3 s','Texto: "Llevas años intentándolo sola".','"Si llevas años intentando arreglar la relación con tu hijo, esto es para ti."'],
+   ['3-35 s','Vicent a cámara.','"El 54 % de las madres que me escriben con hijos mayores dice lo mismo: hace años que siento que algo tiene que cambiar. Lo han probado todo: hablar, callar, ceder."'],
+   ['35-55 s','Texto: "No falta amor. Falta método".','"No es falta de amor. Es que nadie te enseñó un método para esta etapa."'],
+   ['55-60 s','Cierre.','"En la masterclass te lo explico paso a paso. Enlace en el perfil."']],
+  prod:'Usar como anuncio para mujeres de 55-64 años en Facebook e Instagram. Tono sereno, sin urgencia artificial.'},
+ {L:'A',n:'Autoridad',f:'Imagen estática + Story con audio',obj:'Credibilidad para una persona que desconfía del marketing.',
+  guion:[
+   ['Imagen','Testimonio: "Mi hija tiene 21 años y por primera vez en años me llamó para pedirme consejo." Debajo: "Alumna de Atmósfera, 58 años".',''],
+   ['Story','Audio real de la alumna (con permiso) sobre fondo de marca, 20-30 s.','']],
+  prod:'Prioridad: testimonios de madres de 55 o más. Es el público que más convierte y el que más necesita ver a alguien como ella.'}],
+
+elena:[
+ {L:'R',n:'Relacionamiento',f:'Reel 60-75 s',obj:'Que Elena sienta compañía (el 72 % se siente sola).',
+  guion:[
+   ['0-3 s','Texto: "Educar sola cansa de una forma que nadie ve".','"Educar sola cansa de una forma que nadie ve."'],
+   ['3-30 s','Vicent a cámara, tono cercano.','"Eres la que pone las normas, la que escucha los gritos, la que recoge cuando vuelve de la otra casa. Y cuando por fin se duerme, nadie te pregunta cómo estás tú."'],
+   ['30-60 s','Texto: "No estás sola en esto".','"Muchas de las madres que acompaño están separadas. Y te digo algo: tu hijo no necesita dos casas iguales. Necesita una madre que no se rinda. Y esa ya eres tú."'],
+   ['60-75 s','Cierre.','"Si educas sola, escríbeme en comentarios. Quiero leerte."']],
+  prod:'Música suave. Es un buen Reel para compartir por WhatsApp entre amigas: añadir "envíaselo a una madre que lo necesite".'},
+ {L:'E',n:'Engajamiento',f:'Stories (3 pantallas)',obj:'Identificación y respuestas.',
+  guion:[
+   ['Story 1','"Para las que educan entre dos casas".',''],
+   ['Story 2','Encuesta: "¿Las reglas de tu casa y las de la otra casa se parecen?" Sí / No / Ni de lejos.',''],
+   ['Story 3','Vídeo de 15 s de Vicent con el resultado.','"El 70 % dice que ni de lejos. Mañana te enseño cómo mantener tu lugar sin pelear con tu ex."']],
+  prod:'La Story 3 anuncia el contenido del día siguiente: crea expectativa y retorno.'},
+ {L:'T',n:'Transformación',f:'Reel 60-75 s',obj:'Herramienta concreta para recuperar autoridad.',
+  guion:[
+   ['0-3 s','Texto: "3 frases para recuperar tu autoridad sin gritar".','"Si tu hijo te falta al respeto y sientes que te anula, guarda esto."'],
+   ['3-25 s','Frase 1 en pantalla.','"Uno: Te escucho cuando me hablas bien. Y te vas. Sin discutir."'],
+   ['25-45 s','Frase 2.','"Dos: En esta casa las normas son estas. En la otra, las que sean. Aquí, estas."'],
+   ['45-65 s','Frase 3.','"Tres: Estoy enfadada, así que hablamos en una hora. Y vuelves en una hora."'],
+   ['65-75 s','Cierre.','"Guárdalo y pruébalo esta semana. Me cuentas."']],
+  prod:'Cada frase en un rótulo grande que se quede 3 s. Es el formato más guardable para esta persona.'},
+ {L:'I',n:'Interacción 1x1',f:'Carrusel de 6 tarjetas + DM',obj:'Captar emails con la guía de acuerdos.',
+  guion:[
+   ['Tarjeta 1','"Dos casas, un mismo hijo: la guía de acuerdos".',''],
+   ['Tarjetas 2-5','Qué acordar con el otro progenitor (pantallas, horarios, estudios, castigos) y qué no hace falta acordar.',''],
+   ['Tarjeta 6','"Escribe DOSCASAS y te la mando".','']],
+  prod:'ManyChat con DOSCASAS. La secuencia ofrece después el Club YOCONATI (67 €/mes), que da comunidad: es lo que más le falta.'},
+ {L:'N',n:'Niveles de conciencia',f:'Imagen estática',obj:'Reencuadrar la falta de respeto (inconsciente → consciente).',
+  guion:[
+   ['Imagen','Texto grande: "Tu hijo no te falta al respeto. Te está poniendo a prueba." Debajo, más pequeño: "Y la prueba es saber si sigues ahí".',''],
+   ['Pie de foto','Tres líneas explicando la idea y la invitación a la masterclass.','']],
+  prod:'Funciona como anuncio estático barato para mujeres separadas. Probar dos versiones de color.'},
+ {L:'A',n:'Autoridad',f:'Directo de Instagram 30-40 min',obj:'Autoridad con un tema muy suyo y prueba en vivo.',
+  guion:[
+   ['Apertura','Vicent presenta a una psicóloga invitada: "Adolescencia y separación: lo que sí depende de ti".',''],
+   ['Bloque 1','Los 3 errores más comunes tras una separación.',''],
+   ['Bloque 2','Preguntas del público en directo.',''],
+   ['Cierre','Invitación a la próxima masterclass.','']],
+  prod:'Avisar con 3 Stories el día antes. Cortar 3 Reels del directo para la semana siguiente.'}]
+};
+
+P.forEach(p=>p.retina=R[p.id]);
+
+function figure(f){
+  const skin='#e2c6ad', skinD='#c9a88c';
+  const hairC=f.hairC||'#3a2a22';
+  const back={medium:'<path d="M70 60c0-30 14-44 30-44s30 14 30 44v40c-8 6-52 6-60 0z" fill="'+hairC+'"/>',
+              pony:'<path d="M124 46c16 6 20 30 12 54-4-18-8-30-16-38z" fill="'+hairC+'"/>',
+              bob:'<path d="M70 58c0-28 14-42 30-42s30 14 30 42v24c-10 6-50 6-60 0z" fill="'+hairC+'"/>',
+              short:''}[f.hair]||'';
+  const front={medium:'<path d="M73 58c0-24 12-38 27-38s27 14 27 38c-8-14-18-20-27-20s-19 6-27 20z" fill="'+hairC+'"/>',
+               pony:'<path d="M74 56c0-22 12-36 26-36s26 14 26 36c-6-10-16-16-26-16s-20 6-26 16z" fill="'+hairC+'"/>',
+               bob:'<path d="M72 60c0-26 12-40 28-40s28 14 28 40c-8-12-16-18-28-18s-20 6-28 18z" fill="'+hairC+'"/>',
+               short:'<path d="M75 52c0-20 11-32 25-32s25 12 25 32c-6-9-15-13-25-13s-19 4-25 13z" fill="'+hairC+'"/>'}[f.hair]||'';
+  const m=f.g==='m';
+  const sh=m?54:60, sw=m?146:140;
+  const torso='<path d="M'+(sh+6)+' 114Q'+(sh+8)+' 101 82 99L118 99Q'+(sw-8)+' 101 '+(sw-6)+' 114L'+(m?140:134)+' 160L'+(m?142:140)+' 208L'+(m?58:60)+' 208L'+(m?60:66)+' 160Z" fill="'+f.top+'"/>';
+  const armL='<path d="M'+(sh+8)+' 108Q'+(sh-4)+' 110 '+(sh-6)+' 130L'+(sh-12)+' 198Q'+(sh-12)+' 206 '+(sh-4)+' 206Q'+(sh+2)+' 206 '+(sh+3)+' 198L'+(sh+10)+' 140Z" fill="'+f.top+'"/>';
+  const armR='<path d="M'+(sw-8)+' 108Q'+(sw+4)+' 110 '+(sw+6)+' 130L'+(sw+12)+' 198Q'+(sw+12)+' 206 '+(sw+4)+' 206Q'+(sw-2)+' 206 '+(sw-3)+' 198L'+(sw-10)+' 140Z" fill="'+f.top+'"/>';
+  const hands='<ellipse cx="'+(sh-5)+'" cy="212" rx="6" ry="8" fill="'+skin+'"/><ellipse cx="'+(sw+5)+'" cy="212" rx="6" ry="8" fill="'+skin+'"/>';
+  let inner='', lower='', acc='';
+  if(f.style==='blazer'){ inner='<path d="M86 99L100 150L114 99Z" fill="'+(f.inner||'#e9edf3')+'"/><path d="M86 99L96 132L90 136ZM114 99L104 132L110 136Z" fill="rgba(0,0,0,.18)"/><path d="M100 150V206" stroke="rgba(0,0,0,.18)" stroke-width="2"/>'; }
+  if(f.style==='shirt'){ inner='<path d="M88 99L100 118L112 99Z" fill="#f1f3f7"/><path d="M97 112h6l3 44-6 8-6-8z" fill="'+(f.tie||'#00c98a')+'"/><path d="M84 99L100 170L116 99" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/>'; }
+  if(f.style==='cardigan'){ inner='<path d="M88 99L100 112L112 99L112 206H88Z" fill="'+(f.inner||'#d9dee8')+'"/><path d="M88 102V206M112 102V206" stroke="rgba(0,0,0,.2)" stroke-width="2"/>'; }
+  if(f.style==='sweater'){ inner='<path d="M86 99Q100 112 114 99" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4"/><path d="M60 196H140" stroke="rgba(0,0,0,.18)" stroke-width="5"/>'; }
+  if(f.style==='jacket'){ inner='<path d="M90 99L100 108L110 99V206H90Z" fill="'+(f.inner||'#f1f3f7')+'"/><path d="M100 108V206" stroke="rgba(0,0,0,.25)" stroke-width="2"/>'; }
+  if(f.lower==='skirt'){
+    lower='<path d="M64 206H136L144 290H56Z" fill="'+f.bottom+'"/><rect x="74" y="288" width="15" height="70" rx="6" fill="'+skinD+'"/><rect x="111" y="288" width="15" height="70" rx="6" fill="'+skinD+'"/>';
+  } else {
+    const w=m?{l:60,r:140}:{l:64,r:136};
+    lower='<path d="M'+w.l+' 206H'+w.r+'L'+(w.r-2)+' 360H'+(m?108:106)+'L100 240L'+(m?92:94)+' 360H'+(w.l+2)+'Z" fill="'+f.bottom+'"/>';
+  }
+  const shoes='<path d="M64 358h30v8c-6 3-26 3-34 0z" fill="#11151d"/><path d="M106 358h30l4 8c-8 3-28 3-34 0z" fill="#11151d"/>';
+  if(f.acc==='bag') acc='<path d="M146 168h26l4 44h-34z" fill="#a8774c"/><path d="M151 168c0-14 16-14 16 0" fill="none" stroke="#a8774c" stroke-width="3"/>';
+  if(f.acc==='scarf') acc='<path d="M80 100Q100 116 120 100L124 110Q100 128 76 110Z" fill="#00c98a"/><path d="M106 116L114 156L102 150Z" fill="#00a877"/>';
+  if(f.acc==='watch') acc='<rect x="'+(sw+1)+'" y="190" width="10" height="7" rx="2" fill="#c9ced8"/>';
+  return '<svg viewBox="20 8 160 366" aria-hidden="true">'
+    + back + lower + shoes + armL + armR + torso + inner + hands + acc
+    + '<rect x="91" y="80" width="18" height="22" rx="7" fill="'+skinD+'"/>'
+    + '<ellipse cx="100" cy="56" rx="25" ry="30" fill="'+skin+'"/>' + front
+    + '</svg>';
+}
+
+const tabs=[['perfil','Perfil'],['datos','Datos que la sostienen'],['redes','Redes sociales'],['ads','Anuncios'],['retina','Contenidos RETINA'],['prod','Escalera de productos']];
+let cur=P[0], curTab='perfil', curR=0;
+try{const s=localStorage.getItem('fe-persona'); if(s){const f=P.find(p=>p.id===s); if(f) cur=f;}}catch(e){}
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function renderPicker(){
+  document.getElementById('picker').innerHTML = P.map(p=>
+    '<button class="pick" role="tab" aria-selected="'+(p===cur)+'" data-id="'+p.id+'"><span class="mini">'+figure(p.fig)+'</span><span><b>'+esc(p.nombre)+'</b><small>'+esc(p.role)+'</small><br><span class="share">'+esc(p.share)+'</span></span></button>').join('');
+  document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{cur=P.find(p=>p.id===b.dataset.id); try{localStorage.setItem('fe-persona',cur.id)}catch(e){} curR=0; renderPicker(); renderPanel();});
+}
+
+function body(){
+  const p=cur;
+  if(curTab==='perfil') return '<div class="cols">'
+    + '<div class="box"><h4>Dolores</h4><ul>'+p.dolores.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'
+    + '<div class="box"><h4>Deseos</h4><ul>'+p.deseos.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'
+    + '<div class="box"><h4>Objeciones</h4><ul>'+p.objeciones.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>';
+  if(curTab==='datos') return '<div class="cols">'+p.evid.map(e=>'<div class="box"><span class="tag '+(e[0]==='dato'?'t-dato">Dato':'t-hip">Hipótesis')+'</span><p>'+esc(e[1])+'</p></div>').join('')+'</div>';
+  if(curTab==='redes') return '<div class="cols"><div class="box"><h4>Dónde consume contenido</h4>'
+    + p.redes.map(r=>'<div class="bar"><span>'+r[0]+'</span><span class="tr"><span class="fl" style="width:'+r[1]+'%"></span></span><em>'+r[1]+' %</em></div>').join('')
+    + '<p style="color:var(--mut2);font-size:12px;margin-top:8px">Porcentaje de la persona que dice consumir contenido en ese canal (pregunta "¿Dónde sueles consumir contenido?", respuesta múltiple). Facebook no era una opción de la encuesta.</p></div>'
+    + '<div class="box"><h4>Cómo usarlo</h4><p>'+esc(p.redesNota)+'</p></div></div>';
+  if(curTab==='ads') return '<div class="cols">'+p.ads.map(a=>'<div class="ad"><span class="tag t-dato">'+esc(a.tipo)+'</span><div class="hook">'+esc(a.hook)+'</div><dl><dt>Formato</dt><dd>'+esc(a.formato)+'</dd><dt>Público</dt><dd>'+esc(a.publico)+'</dd><dt>CTA</dt><dd>'+esc(a.cta)+'</dd></dl></div>').join('')+'</div>';
+  if(curTab==='retina') return '<div class="note-ej"><b>Ejemplos.</b> Estos guiones muestran cómo aplicar cada función del método RETINA a esta persona. Son una referencia para el equipo de contenido, no piezas aprobadas: se adaptan a la voz de Vicent antes de grabar.</div>'
+    + '<div class="rtabs">'+p.retina.map((r,i)=>'<button data-r="'+i+'" aria-selected="'+(i===curR)+'"><span class="L">'+r.L+'</span>'+esc(r.n)+'</button>').join('')+'</div>'
+    + (()=>{const r=p.retina[curR]; return '<div class="script"><div class="shead"><span class="tag t-hip">Ejemplo</span><span class="tag t-dato">'+esc(r.f)+'</span><h4>'+esc(r.n)+'</h4><p>'+esc(r.obj)+'</p></div>'
+      + '<table class="stbl"><tr><th>Momento</th><th>Qué se ve</th><th>Qué se dice</th></tr>'+r.guion.map(g=>'<tr><td><b>'+esc(g[0])+'</b></td><td>'+esc(g[1])+'</td><td>'+(g[2]?'<i>'+esc(g[2])+'</i>':'<span style="color:var(--mut2)">—</span>')+'</td></tr>').join('')+'</table>'
+      + '<div class="prodn"><b>Cómo producirlo:</b> '+esc(r.prod)+'</div></div>';})();
+  if(curTab==='prod') return '<div class="ladder">'+p.prod.map(s=>'<div class="step'+(s[0]==='Estándar'?' core':'')+'"><span class="lvl">'+esc(s[0])+'</span><div class="price">'+esc(s[1])+'</div><p style="color:var(--mut);font-size:14px">'+esc(s[2])+'</p></div>').join('')+'</div>'
+    + '<p style="color:var(--mut2);font-size:12.5px;margin-top:12px">Rangos de referencia en euros: low hasta ~100 € (99 € sigue siendo low ticket en España), medio 100-1.000 €, high más de 1.000 € por encima del producto estándar.</p>';
+}
+
+function renderPanel(){
+  const p=cur;
+  document.getElementById('panel').innerHTML =
+    '<div class="phead"><div class="figure">'+figure(p.fig)+'</div><div class="pinfo">'
+    + '<h3>'+esc(p.nombre)+'</h3><div class="role">'+esc(p.role)+'</div>'
+    + '<blockquote>“'+esc(p.quote)+'”</blockquote>'
+    + '<div class="facts">'
+    + [['Edad',p.edad],['Hijos',p.hijos],['Ingresos del hogar',p.renta],['Dónde vive',p.lugar],['Decisión y apoyo',p.trabajo],['Cómo compra',p.compra]].map(f=>'<div class="fact"><span>'+f[0]+'</span><b>'+esc(f[1])+'</b></div>').join('')
+    + '</div></div></div>'
+    + '<div class="tabs" role="tablist">'+tabs.map(t=>'<button role="tab" aria-selected="'+(t[0]===curTab)+'" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>'
+    + '<div class="tabbody">'+body()+'</div>';
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{curTab=b.dataset.t; renderPanel();});
+  document.querySelectorAll('.rtabs button').forEach(b=>b.onclick=()=>{curR=+b.dataset.r; renderPanel();});
+}
+
+document.getElementById('cmp').innerHTML = '<tr><th>Persona</th><th>Peso</th><th>Red principal</th><th>Puerta de entrada</th><th>Mensaje central</th></tr>'
+ + P.map(p=>'<tr><td><b>'+esc(p.nombre)+'</b></td><td>'+esc(p.share)+'</td><td>'+p.redes.slice().sort((a,b)=>b[1]-a[1]).filter(r=>r[0]!=='WhatsApp')[0][0]+'</td><td>'+esc(p.prod[0][2])+'</td><td>'+esc(p.quote)+'</td></tr>').join('');
+
+renderPicker(); renderPanel();
+
+document.getElementById('theme').onclick=()=>{const r=document.documentElement; const d=r.dataset.theme==='light'?'dark':'light'; r.dataset.theme=d;};
+</script>
+</body>
+</html>
